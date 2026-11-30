@@ -23,11 +23,14 @@
         A logical source is any source that is mapped to RDF triples.
         """ ;
         sh:message """
-        Exactly one rml:logicalSource is required to access the data source.
+        Exactly one rml:logicalSource is required to access the data source,
+        except if all term maps produce values irrespective of a logical source
+        (constant-valued expression maps, or rml:BlankNode as term type with no
+        declared expression), in which case it can be omitted.
         """ ;
         sh:nodeKind sh:BlankNodeOrIRI ;
         sh:node :RMLAbstractLogicalSourceShape ;
-        sh:minCount 1 ;
+        sh:minCount 0 ;
         sh:maxCount 1 ;
     ] ;
 
