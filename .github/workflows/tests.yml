@@ -5,25 +5,33 @@ name: Test case validation with SHACL shapes
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python 3.9
-      uses: actions/setup-python@v2
-      with:
-        python-version: 3.9
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        cd shapes
-        pip install -r requirements.txt
-    - name: Run tests
-      run: |
-        cd shapes
-        python3 tests.py
+      - uses: actions/checkout@v7
+
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          cache: pip
+          cache-dependency-path: shapes/requirements.txt
+
+      - name: Show Python version
+        run: python --version
+
+      - name: Install dependencies
+        working-directory: shapes
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run tests
+        working-directory: shapes
+        run: python tests.py
