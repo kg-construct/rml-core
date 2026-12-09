@@ -81,3 +81,5 @@ RMLTC0032b,Constant template mapping cannot omit logical source,Test a Triples M
 RMLTC0032c,"Non constant mapping, while omitting logical source",Test a Triples Map with reference expressions cannot omit logical source
 RMLTC0032d,Blank node subject mapping can omit logical source,Test a Triples Map with a blank node subject map without expressions can omit logical source
 RMLTC0033a-JSON,Generation of triples from a join of a logical source with itself,"Test that, in a join of a logical source with itself, each iteration is joined with every iteration that has the same value, not only with itself"
+RMLTC0025d-JSON,One array reference in subject and object,Tests that one multi-valued reference in the subject map and the object map gives every combination of subject and object
+RMLTC0025e-JSON,One array reference in object and graph map,Tests that one multi-valued reference in the object map and the graph map puts every object in every graph
