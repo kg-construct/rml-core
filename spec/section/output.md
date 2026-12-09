@@ -26,6 +26,7 @@ Let:
 
 - **sm** be the [=subject map=] of the [=Triples Map=].
 - **iterations** be the set of [=logical iterations=] obtained by evaluating the [=logical source=] of the [=Triples Map=] using its declared [=reference formulation=].
+  If the [=Triples Map=] has no [=logical source=], **iterations** holds a single [=logical iteration=].
 - **classes** be the set of [=class IRIs=] defined in **sm** (via `rml:class`).
 - **sgm** be the set of [=graph maps=] attached to **sm**.
 
