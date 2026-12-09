@@ -68,7 +68,7 @@
                 sh:path rml:termType ] ) ;
     sh:message """
     rml:GraphMap must specify an rml:template, rml:reference or rml:constant 
-    with the IRI of the Named Graph.
+    with the IRI or blank node of the Named Graph.
     """ ;
     sh:targetClass rml:GraphMap ;
     sh:targetObjectsOf rml:graphMap .
