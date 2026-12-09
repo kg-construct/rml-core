@@ -1,0 +1,2 @@
+_:b <http://example.com/name> "a" .
+<http://example.com/c/9> <http://example.com/ref> _:b .
