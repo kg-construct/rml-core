@@ -110,7 +110,7 @@ RDF graphs MUST NOT contain duplicate triples. Adding multiple identical triples
 A [=term map=] defines how an [=RDF term=] is generated from the evaluation of a [=logical iteration=] over a [=logical source=].  
 The result of evaluating a term map for a given [=logical iteration=] can be one of the following:
 
-- **Empty**, if the [=expression evaluation result=] of the [=term map=] evaluates to a null, empty or missing value (each data format defines it in [RML-IO-Registry](https://w3id.org/kg-construct/rml-io-registry/));  
+- **Empty**, if the [=expression evaluation result=] of the [=term map=] evaluates to a null or missing value (each data format defines it in [RML-IO-Registry](https://w3id.org/kg-construct/rml-io-registry/)); an empty string is a value, unless its data format or the `rml:null` of its source makes it null;  
 - **An [=RDF term=]**, when evaluation produces a valid [=RDF term=] according to the [=term generation rules=];  
 - **A [=data error=]**, when a valid RDF term cannot be produced.
 
@@ -122,7 +122,7 @@ The [=generated RDF term=] of a [=term map=] for a given [=logical iteration=] i
 
 The <dfn>term generation rules</dfn> define how a concrete RDF term is generated from each value from an [=expression evaluation result=]:
 
-1. **If the value is null, empty or missing**, then no RDF term is generated.
+1. **If the value is null or missing**, then no RDF term is generated.
 
 2. **If the term type is `rml:IRI` or `rml:UnsafeIRI`:**
    1. Let *value* be the [=natural RDF lexical form=] corresponding to the evaluated value.

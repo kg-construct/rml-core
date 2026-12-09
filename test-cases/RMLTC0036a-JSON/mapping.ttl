@@ -1,0 +1,13 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/> .
+@base <http://example.com/base/> .
+
+<TriplesMap1> a rml:TriplesMap;
+  rml:logicalSource [ a rml:LogicalSource;
+      rml:source [ a rml:RelativePathSource; rml:root rml:MappingDirectory; rml:path "data.json" ];
+      rml:referenceFormulation rml:JSONPath;
+      rml:iterator "$[*]"
+    ];
+  rml:subjectMap [ rml:template "http://example.com/{$.id}" ];
+  rml:predicateObjectMap [ rml:predicate ex:name; rml:objectMap [ rml:reference "$.name" ] ];
+  rml:predicateObjectMap [ rml:predicate ex:page; rml:objectMap [ rml:template "http://example.com/page/{$.name}" ] ] .
