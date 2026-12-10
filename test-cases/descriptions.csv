@@ -81,3 +81,4 @@ RMLTC0032b,Constant template mapping cannot omit logical source,Test a Triples M
 RMLTC0032c,"Non constant mapping, while omitting logical source",Test a Triples Map with reference expressions cannot omit logical source
 RMLTC0032d,Blank node subject mapping can omit logical source,Test a Triples Map with a blank node subject map without expressions can omit logical source
 RMLTC0033a-JSON,Generation of triples from a join of a logical source with itself,"Test that, in a join of a logical source with itself, each iteration is joined with every iteration that has the same value, not only with itself"
+RMLTC0036a-JSON,Empty string as a value,"Tests that a JSON empty string is a value, which gives an empty literal and an IRI from a template, while a JSON null gives no term"
