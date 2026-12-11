@@ -138,7 +138,7 @@ The <dfn>term generation rules</dfn> define how a concrete RDF term is generated
 
 4. **If the term type is `rml:BlankNode`:**
    - If the [=term map=] has an [=expression map=], return a [=blank node=] whose identifier is determined by the [=expression evaluation result=].
-   - If the [=term map=] has no [=expression map=], return the [=blank node=] of this [=logical iteration=] for this [=term map=]: a fresh [=blank node=] with a unique identifier, generated once per [=logical iteration=] of the [=triples map=]. So the [=object=] of a [=referencing object map=] is the blank node of the joined parent iteration, and two [=triples maps=] never share such a blank node, also when they share the [=term map=] or the [=logical source=].
+   - If the [=term map=] has no [=expression map=], return the [=blank node=] of this [=logical iteration=] for this [=term map=]: a fresh [=blank node=] with a unique identifier, generated once per [=logical iteration=] of the [=triples map=].
 
 5. **If the term type is `rml:Literal`:**
    - If the term map declares a [=language map=], then evaluate the [=language map=] to obtain a [=language tag=]. If the result is a valid [=language tag=] according to [[BCP47]], return a [=literal=] with that [=language tag=] and the [=natural RDF lexical form=] corresponding to *value*. Otherwise, raise a **data error**.
