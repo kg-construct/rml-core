@@ -31,7 +31,7 @@ is a rule that MUST generate an [=IRI=];
 * an [=object map=] (`rml:ObjectMap`)
 is a rule that MUST generate an [=IRI=],  a [=blank node=] or a [=literal=];
 * a [=graph map=] (`rml:GraphMap`)
-is a rule that SHOULD generate an [=IRI=].
+is a rule that MUST generate an [=IRI=] or a [=blank node=].
 * a [=datatype map=] (`rml:DatatypeMap`)
 is a rule that MUST generate an [=IRI=].
 
@@ -289,7 +289,7 @@ The value MUST be an [=IRI=] and MUST be one of the following options:
 * If the term map is a [=subject map=]: `rml:IRI`, `rml:URI` or `rml:BlankNode`
 * If the term map is a [=predicate map=]: `rml:IRI`, `rml:URI`
 * If the term map is an [=object map=]: `rml:IRI`, `rml:URI`, `rml:BlankNode`, or `rml:Literal`
-* If the term map is a [=graph map=]: `rml:IRI`, `rml:URI`
+* If the term map is a [=graph map=]: `rml:IRI`, `rml:URI` or `rml:BlankNode`
 
 
 ### Default Term Types

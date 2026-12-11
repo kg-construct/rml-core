@@ -93,14 +93,14 @@ For each *predicate* in **predicates**, add a triple to the output dataset as fo
 | **Subject** | an [=IRI=], [=blank node=], or empty |
 | **Predicate** | an [=IRI=], or empty      |
 | **Object** | an [=RDF term=] or empty  |
-| **Target graphs** | a set of zero or more [=IRIs=] |
+| **Target graphs** | a set of zero or more [=IRIs=] or [=blank nodes=] |
 
 Execute the following steps:
 
 1. If **Subject**, **Predicate**, or **Object** is empty, **abort** these steps.  
 2. Otherwise, generate an [=RDF triple=] `<Subject, Predicate, Object>`.  
 3. If the set of target graphs includes `rml:defaultGraph`, add the triple to the [=default graph=] of the [=output dataset=].  
-4. For each [=IRI=] in the set of target graphs not equal to `rml:defaultGraph`, add the triple to the [=named graph=] identified by that [=IRI=] in the [=output dataset=].  
+4. For each [=IRI=] or [=blank node=] in the set of target graphs not equal to `rml:defaultGraph`, add the triple to the [=named graph=] identified by that [=IRI=] or [=blank node=] in the [=output dataset=].  
    - If the [=named graph=] does not yet exist, create it.
 
 RDF graphs MUST NOT contain duplicate triples. Adding multiple identical triples to the same graph has the same effect as adding it once. Also note the [[[#scope-of-blank-nodes]]].  
