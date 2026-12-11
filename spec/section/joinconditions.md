@@ -63,6 +63,8 @@ If the the [=logical source=] of the [=triples map=] that contains the [=referen
 
 A [=join condition=] is satisfied if the result of evaluating the [=child map=] against the [=logical source=] of the current [=triples map=] is equal to the result of evaluating the [=parent map=] against the [=logical source=] of the referenced [=triples map=].
 
+Two values are equal if the SPARQL `=` operator [[SPARQL11-QUERY]] returns true for them as [=RDF terms=]: a [=reference value=] as its [=natural RDF literal=], the value of a [=template expression=] as a string literal, and a constant as its [=constant value=]. So the JSON numbers `100` and `100.0` are equal, but the number `100` and the string `"100"` are not, since `=` cannot compare a number and a string. To join values of different types, a function execution of [RML-FNML](https://w3id.org/rml/fnml/spec) can cast one of them.
+
 If a [=referencing object map=] has multiple [=join conditions=], then all of them MUST be satisfied for the referencing object map to be evaluated.
 
 A [=mapping component=] is <dfn>effectively equal</dfn> to another [=mapping component=] if they are identical, or if all their corresponding [=effective properties=] have the same values, recursively comparing values that are [=resources=] that have [=properties=] as well.
