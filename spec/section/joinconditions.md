@@ -63,6 +63,8 @@ If the the [=logical source=] of the [=triples map=] that contains the [=referen
 
 A [=join condition=] is satisfied if the result of evaluating the [=child map=] against the [=logical source=] of the current [=triples map=] is equal to the result of evaluating the [=parent map=] against the [=logical source=] of the referenced [=triples map=].
 
+If the [=child map=] or the [=parent map=] evaluates to several values, the [=join condition=] is satisfied if any value of the [=child map=] is equal to any value of the [=parent map=].
+
 If a [=referencing object map=] has multiple [=join conditions=], then all of them MUST be satisfied for the referencing object map to be evaluated.
 
 A [=mapping component=] is <dfn>effectively equal</dfn> to another [=mapping component=] if they are identical, or if all their corresponding [=effective properties=] have the same values, recursively comparing values that are [=resources=] that have [=properties=] as well.

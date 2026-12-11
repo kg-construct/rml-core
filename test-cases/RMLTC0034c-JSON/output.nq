@@ -1,0 +1,4 @@
+<http://example.com/c/1> <http://example.com/ref> <http://example.com/p/1> .
+<http://example.com/c/1> <http://example.com/ref> <http://example.com/p/2> .
+<http://example.com/c/2> <http://example.com/ref> <http://example.com/p/1> .
+<http://example.com/c/2> <http://example.com/ref> <http://example.com/p/2> .
