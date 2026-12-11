@@ -46,7 +46,7 @@ The [=reference expression set=] of a [=template expression=] is the set of [=re
 Sub classes of [=template-valued expression maps=] MAY define a <dfn>reference value transforming function</dfn> which will be applied to each [=reference value=] when evaluating the template.
 
 The <dfn>template value</dfn> when evaluating a [=string template=] for a given [=logical iteration=] is determined as follows:
-1. Let `result` be the [=reference expression set=] of the [=string template=]
+1. Let `result` be the list of the [=reference expressions=] enclosed in unescaped curly braces in the [=string template=], one per pair of curly braces, in their order, so a [=reference expression=] that occurs in several pairs of curly braces occurs once per pair
 2. For each [=reference expression=] in `result`:
     1. Let `values` be the [=reference value=] of the [=reference expression=] that is enclosed in the curly braces
     2. If `values` is an empty list, then return `NULL`
@@ -56,7 +56,7 @@ The <dfn>template value</dfn> when evaluating a [=string template=] for a given 
 4. For each ordered list `product` in `result`:
     1. Let `template` be the [=string template=]
     2. For each pair of unescaped curly braces in `template`:
-        1. Let `value` be the value at the index of `product` corresponding with the index of `value` in `template`
+        1. Let `value` be the value in `product` at the index of this pair of curly braces among the unescaped pairs of curly braces in `template`
         2. If a [=reference value transforming function=] is applicable, let `value` be the value after applying the [=reference value transforming function=]
         3. Replace the pair of curly braces with `value`
     3. Let `product` be `template`
