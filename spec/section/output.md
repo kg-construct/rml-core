@@ -32,7 +32,7 @@ Let:
 
 For each [=logical iteration=]  **iteration** in **iterations**, apply the following steps:
 
-1. Let [=subject=] be the [=generated RDF term=] resulting from applying **sm** to **iteration**.
+1. Let **subjects** be the set of [=generated RDF terms=] resulting from applying **sm** to **iteration**. Steps 3 and 4 apply to each **subject** in **subjects**, so **iteration** gives every combination of its subjects, predicates and objects.
 2. Let **subject_graphs** be the set of [=generated RDF terms=] resulting from applying each graph map in **sgm** to **iteration**.
 3. For each [=class IRI=] in **classes**, add a triple to the [=output dataset=] as follows:
 
@@ -68,19 +68,19 @@ For each [=referencing object map=] of a [=predicate-object map=] in the [=Tripl
 
 For each pair `<child_iteration, parent_iteration>` in **joined_iterations**, apply the following steps:
 
-1. Let **subject** be the [=generated RDF term=] resulting from applying **sm** to **child_iteration**.
+1. Let **subjects** be the set of [=generated RDF terms=] resulting from applying **sm** to **child_iteration**.
 2. Let **predicates** be the set of [=generated RDF terms=] resulting from applying each [=predicate map=] of the [=predicate-object map=] to **child_iteration**.
-3. Let **object** be the [=generated RDF term=] resulting from applying **psm** to **parent_iteration**.
+3. Let **objects** be the set of [=generated RDF terms=] resulting from applying **psm** to **parent_iteration**.
 4. Let **subject_graphs** be the set of [=generated RDF terms=] resulting from applying each [=graph map=] in **sgm** to **child_iteration**.
 5. Let **predicate_object_graphs** be the set of [=generated RDF terms=] resulting from applying each graph map in **pogm** to **child_iteration**.
 
-For each *predicate* in **predicates**, add a triple to the output dataset as follows:
+For each possible combination `<subject, predicate, object>`, where *subject* ∈ **subjects**, *predicate* ∈ **predicates** and *object* ∈ **objects**, add a triple to the output dataset as follows:
 
 | Component | Value |
 |------------|--------|
-| Subject | **subject** |
+| Subject | *subject* |
 | Predicate | *predicate* |
-| Object | **object** |
+| Object | *object* |
 | Target graphs | If both **sgm** and **pogm** are empty → `rml:defaultGraph`; otherwise → union(**subject_graphs**, **predicate_object_graphs**) |
 
 

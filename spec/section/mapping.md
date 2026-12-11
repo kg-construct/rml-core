@@ -2,7 +2,7 @@
 
 A <dfn>triples map</dfn> specifies a set of rules for translating each [=iteration=] of a [=logical source=] to zero or more [=RDF triple=].
 
-All [=RDF triples=] generated from one [=logical iteration=] in the [=logical source=] share the same [=subject=].
+All [=RDF triples=] generated from one [=logical iteration=] in the [=logical source=] have a [=subject=] that the [=subject map=] generates from that [=logical iteration=]; a subject map that generates several subjects gives each of them all predicates and objects of that iteration.
 
 A [=triples map=] is represented by a [=resource=] that references the following other [=resources=]:
 
