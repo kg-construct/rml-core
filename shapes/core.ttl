@@ -544,8 +544,8 @@
             sh:message """
         Exactly one rml:logicalSource is required to access the data source,
         except if all term maps produce values irrespective of a logical source
-        (constant-valued expression maps, or rml:BlankNode as term type with no
-        declared expression), in which case it can be omitted.
+        (no expression map with a reference, such as constant-valued expression maps,
+        or rml:BlankNode as term type with no declared expression), in which case it can be omitted.
         """ ;
             sh:minCount 0 ;
             sh:node <http://w3id.org/rml/shapes/RMLAbstractLogicalSourceShape> ;
