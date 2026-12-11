@@ -1,0 +1,29 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/> .
+@base <http://example.com/base/> .
+
+<#BlankSubject> rml:termType rml:BlankNode .
+
+<TriplesMap1> a rml:TriplesMap;
+  rml:logicalSource [ a rml:LogicalSource;
+      rml:source [ a rml:RelativePathSource; rml:root rml:MappingDirectory; rml:path "student.json" ];
+      rml:referenceFormulation rml:JSONPath;
+      rml:iterator "$.students[*]"
+    ];
+  rml:subjectMap <#BlankSubject>;
+  rml:predicateObjectMap [
+      rml:predicate ex:name;
+      rml:objectMap [ rml:reference "$.Name" ]
+    ] .
+
+<TriplesMap2> a rml:TriplesMap;
+  rml:logicalSource [ a rml:LogicalSource;
+      rml:source [ a rml:RelativePathSource; rml:root rml:MappingDirectory; rml:path "sport.json" ];
+      rml:referenceFormulation rml:JSONPath;
+      rml:iterator "$.sports[*]"
+    ];
+  rml:subjectMap <#BlankSubject>;
+  rml:predicateObjectMap [
+      rml:predicate ex:name;
+      rml:objectMap [ rml:reference "$.Name" ]
+    ] .
