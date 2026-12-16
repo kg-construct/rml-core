@@ -66,7 +66,7 @@
       rml:objectMap [ a rml:RefObjectMap;
           rml:joinCondition [
               rml:parentMap [ rml:reference "$.ID" ];
-              rml:childMap [ rml:constant "100" ];
+              rml:childMap [ rml:constant 100 ];
             ];
           rml:parentTriplesMap <http://example.com/base/TriplesMap2>
         ];

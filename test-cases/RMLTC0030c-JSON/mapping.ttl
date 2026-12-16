@@ -19,7 +19,7 @@
     ], [
       rml:objectMap [ a rml:RefObjectMap;
           rml:joinCondition [
-              rml:parentMap [ rml:constant "100" ];
+              rml:parentMap [ rml:constant 100 ];
               rml:childMap [ rml:reference "$.Sport" ];
             ];
           rml:parentTriplesMap <http://example.com/base/TriplesMap2>
